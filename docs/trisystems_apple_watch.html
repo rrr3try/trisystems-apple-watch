@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriSystems → Apple Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f4f7f5;
+      --text: #172820;
+      --muted: #43574c;
+      --line: #a8bab0;
+      --link: #176447;
+      --action: #146046;
+      --action-hover: #0d4d37;
+      --action-text: #fff;
+      --focus: #925011;
+      font: 100%/1.55 system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #14211b;
+        --text: #eaf4ed;
+        --muted: #b8cdc0;
+        --line: #60776a;
+        --link: #93e2ba;
+        --action: #a1e8c3;
+        --action-hover: #c2f6d9;
+        --action-text: #112a1e;
+        --focus: #ffbd7b;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+    }
+
+    main {
+      max-inline-size: 41rem;
+      margin-inline: auto;
+      padding: clamp(1.75rem, 7vw, 5rem) clamp(1rem, 5vw, 2rem) 2.5rem;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      max-inline-size: 18ch;
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    h2 {
+      margin-block-end: .75rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
+
+    a {
+      color: var(--link);
+      text-underline-offset: .2em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    a:hover { text-decoration-thickness: .14em; }
+    code { overflow-wrap: anywhere; }
+
+    .install {
+      margin-block-start: 1.5rem;
+      display: grid;
+      justify-items: start;
+      gap: .85rem;
+    }
+
+    .bookmark {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      box-sizing: border-box;
+      max-inline-size: 100%;
+      min-block-size: 3.5rem;
+      padding: .7rem clamp(.75rem, 4vw, 1.2rem);
+      border-radius: .75rem;
+      background: var(--action);
+      color: var(--action-text);
+      font-size: clamp(1.05rem, 4vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .bookmark:hover { background: var(--action-hover); }
+    #bookmark[href]:hover, #preview[href]:hover { cursor: grab; }
+    #bookmark[href]:active, #preview[href]:active { cursor: grabbing; }
+
+    .grip {
+      flex: none;
+      inline-size: .8rem;
+      block-size: 1.15rem;
+      background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / .4rem .38rem;
+    }
+
+    .hint {
+      max-inline-size: 57ch;
+      color: var(--muted);
+    }
+
+    .hint p + p { margin-block-start: .25rem; }
+    kbd { white-space: nowrap; }
+
+    .secondary { margin-block-start: .3rem; }
+    .secondary a { font-weight: 650; }
+
+    section, footer {
+      margin-block-start: 1.8rem;
+      padding-block-start: 1.45rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    ol {
+      margin: 0;
+      padding-inline-start: 1.5rem;
+    }
+
+    li + li { margin-block-start: .55rem; }
+    li::marker { color: var(--link); font-weight: 700; }
+
+    footer {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer p + p { margin-block-start: .55rem; }
+
+    @media (forced-colors: active) {
+      .bookmark { border: 1px solid LinkText; }
+      a:focus-visible { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>План TriSystems на Apple Watch</h1>
+    <div class="install">
+      <p id="install-hint">Перетащите ссылку на панель закладок браузера.</p>
+      <a id="bookmark" class="bookmark" draggable="true" aria-describedby="install-hint"><span class="grip" aria-hidden="true"></span><span>TriSystems → Apple Watch</span></a>
+      <div class="hint">
+        <p><strong>Chrome.</strong> Если панель скрыта, нажмите <kbd>⌘⇧B</kbd>.</p>
+        <p><strong>Firefox.</strong> В меню «Вид» → «Панели инструментов» → «Панель закладок» выберите «Всегда показывать».</p>
+        <p>Чтобы обновить закладку, скопируйте адрес ссылки и замените им адрес существующей закладки.</p>
+      </div>
+      <p class="secondary">Для предварительного просмотра и настройки плана перетащите туда же <a id="preview" draggable="true">TriSystems · Параметры</a>.</p>
+    </div>
+
+    <section aria-labelledby="first-run">
+      <h2 id="first-run">Первый запуск</h2>
+      <ol>
+        <li><strong>Mac.</strong> Из каталога проекта запустите <code>scripts/install_trisystems_icloud.sh</code>. Нужны macOS 15 или новее, включённый iCloud Drive и инструменты командной строки Xcode. Выберите в браузере папку <code>~/Downloads</code> для загрузок. При первом обращении macOS может запросить доступ к «Загрузкам» или iCloud Drive. Если появится запрос, разрешите доступ к указанной папке.</li>
+        <li><strong>Браузер.</strong> Откройте карточку тренировки в TriSystems и нажмите закладку. Служба перенесёт скачанный план в iCloud Drive → TriSystems.</li>
+        <li><strong>iPhone.</strong> В приложении «Файлы» откройте iCloud Drive → TriSystems, коснитесь файла тренировки и нажмите «Добавить».</li>
+        <li><strong>Apple Watch.</strong> Откройте «Тренировка» и найдите занятие по названию и дате.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Для Tampermonkey доступен <a href="../scripts/trisystems_apple_watch.user.js">исходный скрипт</a>.</p>
+      <p><a href="https://developer.apple.com/documentation/workoutkit">Документация Apple WorkoutKit</a> · <a href="https://developer.apple.com/videos/play/wwdc2024/10084/?time=193">Имена шагов в WorkoutKit</a></p>
+    </footer>
+  </main>
+  <script src="../scripts/trisystems_apple_watch.user.js"></script>
+  <script>
+    function bookmarkURL(mode) {
+      return "javascript:" + encodeURIComponent("void (" + triSystemsAppleWatch.toString() + ")(" + JSON.stringify(mode) + ")");
+    }
+    document.getElementById("bookmark").href = bookmarkURL(true);
+    document.getElementById("preview").href = bookmarkURL("preview");
+  </script>
+</body>
+</html>
