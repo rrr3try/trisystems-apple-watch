@@ -6,15 +6,17 @@
 
 ## Без установщика
 
-1. [Скачайте проект в ZIP](https://github.com/rrr3try/trisystems-apple-watch/archive/refs/heads/main.zip) и полностью распакуйте архив. Оставьте папки `docs` и `scripts` рядом.
-2. В настольном Chrome или Firefox откройте файл `docs/trisystems_apple_watch.html` из распакованной папки. Перетащите ссылку **TriSystems → Apple Watch** на панель закладок. Если хотите выбирать вид тренировки и видеть шаги перед скачиванием, перетащите туда же **TriSystems · Параметры**.
+1. Откройте [страницу установки закладки](https://rrr3try.github.io/trisystems-apple-watch/) в настольном Chrome или Firefox.
+2. Перетащите ссылку **TriSystems → Apple Watch** на панель закладок. Если хотите выбирать вид тренировки и видеть шаги перед скачиванием, перетащите туда же **TriSystems · Параметры**.
 
-   - В **Chrome на Mac** панель закладок включается сочетанием **⌘⇧B**.
+   - В **Chrome** покажите панель закладок сочетанием **⌘⇧B** на Mac или **Ctrl+Shift+B** в Windows и Linux.
    - В **Firefox** откройте «Вид» → «Панели инструментов» → «Панель закладок» → «Всегда показывать».
 
    ![Две ссылки на странице установки. Перетащите TriSystems → Apple Watch на панель закладок браузера](docs/images/install-bookmark.png)
 
 3. Откройте карточку в календаре TriSystems и нажмите закладку. Браузер скачает `.workout` в выбранную вами папку. [Как передать файл на iPhone](#перенос-тренировки)
+
+Для автономной установки [скачайте проект в ZIP](https://github.com/rrr3try/trisystems-apple-watch/archive/refs/heads/main.zip), полностью распакуйте архив и откройте `docs/trisystems_apple_watch.html` в Chrome или Firefox. Оставьте папки `docs` и `scripts` рядом и перетащите ссылку на панель закладок так же, как на снимке выше.
 
 ## Установка на Mac
 
